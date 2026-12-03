@@ -7,6 +7,7 @@ import { PaintCalculator } from "./PaintCalculator";
 import { rescisaoContent } from "./rescisaoContent";
 import { feriasContent } from "./feriasContent";
 import { fgtsContent } from "./fgtsContent";
+import { salarioLiquidoContent } from "./salarioLiquidoContent";
 
 export interface ToolContent {
   Component: ComponentType;
@@ -211,4 +212,5 @@ export const calculators: Record<string, ToolContent> = {
   "rescisao-trabalhista": rescisaoContent,
   "calculadora-de-ferias": feriasContent,
   "calculadora-de-fgts": fgtsContent,
+  "calculadora-de-salario-liquido": salarioLiquidoContent,
 };
