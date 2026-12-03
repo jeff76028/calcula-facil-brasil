@@ -102,3 +102,29 @@ describe("tilesNeeded", () => {
     expect(tilesNeeded(4, 3, 60, 60, 15).pieces).toBe(39);
   });
 });
+
+import { paintNeeded } from "@/lib/calc";
+describe("paintNeeded", () => {
+  it("4 paredes de 4 m × 2,5 m, sem descontos, 2 demãos, 10 m²/L → 40 m² e 8 L", () => {
+    const r = paintNeeded(4, 2.5, 4, 0, 2, 10);
+    expect(r.wallArea).toBe(40);
+    expect(r.openingsArea).toBe(0);
+    expect(r.paintArea).toBe(40);
+    expect(r.liters).toBe(8);
+    expect(r.roundedLiters).toBe(8);
+  });
+  it("desconto de portas e janelas com arredondamento para cima", () => {
+    const r = paintNeeded(4, 2.5, 4, 3.5, 2, 10);
+    expect(r.wallArea).toBe(40);
+    expect(r.paintArea).toBeCloseTo(36.5);
+    expect(r.liters).toBeCloseTo(7.3);
+    expect(r.roundedLiters).toBe(8);
+  });
+  it("3 demãos com rendimento personalizado", () => {
+    const r = paintNeeded(5, 2.8, 2, 2, 3, 12);
+    expect(r.wallArea).toBe(28);
+    expect(r.paintArea).toBe(26);
+    expect(r.liters).toBeCloseTo(6.5);
+    expect(r.roundedLiters).toBe(7);
+  });
+});

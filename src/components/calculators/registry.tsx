@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { PercentageCalculator, RuleOfThreeCalculator, DiscountCalculator, AverageCalculator, CompoundInterestCalculator } from "./Calculators";
 import { AreaCalculator } from "./AreaCalculator";
 import { TileCalculator } from "./TileCalculator";
+import { PaintCalculator } from "./PaintCalculator";
 
 export interface ToolContent {
   Component: ComponentType;
@@ -159,5 +160,49 @@ export const calculators: Record<string, ToolContent> = {
       { q: "Meus dados ficam salvos?", a: "Não. O cálculo é feito no seu navegador e nada é enviado ou armazenado." },
     ],
     extra: (<p>Veja também: <Link to="/ferramentas/$slug" params={{ slug: "calculadora-de-area" }} className="font-semibold text-primary underline">Calculadora de Área em m²</Link>.</p>),
+  },
+  "quantidade-de-tinta": {
+    Component: PaintCalculator,
+    seoTitle: "Calculadora de Tinta Online Grátis: Quantos Litros Comprar",
+    seoDescription: "Calcule quantos litros de tinta comprar para pintar paredes: informe medidas, portas e janelas, demãos e rendimento em m²/L. Grátis e sem cadastro.",
+    intro: "Saber quantos litros de tinta comprar antes de começar a pintura evita pausas no meio do serviço e sobras desnecessárias. Nesta calculadora você informa o comprimento, a altura e a quantidade de paredes, pode descontar portas e janelas, escolhe o número de demãos e ajusta o rendimento da tinta para obter a estimativa em litros.",
+    howTo: [
+      "Meça o comprimento e a altura das paredes em metros e informe quantas paredes serão pintadas.",
+      "Se quiser, informe a área total de portas e janelas em m² para descontar do cálculo (ou deixe em branco / zero).",
+      "Escolha o número de demãos: 1, 2 ou 3.",
+      "Confira o rendimento da tinta em m² por litro por demão (o padrão é 10 m²/L, mas você pode alterar conforme a lata) e clique em Calcular.",
+    ],
+    formula: [
+      "Área total das paredes (m²) = comprimento × altura × quantidade de paredes",
+      "Área efetiva a pintar (m²) = área total das paredes − área de portas e janelas",
+      "Quantidade de tinta (L) = (área efetiva a pintar × número de demãos) ÷ rendimento da tinta",
+      "Estimativa de compra: arredondamento do resultado para cima em litros inteiros",
+    ],
+    example: "Para pintar 4 paredes de 4 m de comprimento por 2,5 m de altura, sem descontos, com 2 demãos e rendimento de 10 m²/L: a área total é 4 × 2,5 × 4 = 40 m². Multiplicando por 2 demãos temos 80 m² de cobertura; dividindo por 10 m²/L, são necessários 8 litros de tinta. Se descontarmos 3,5 m² de uma porta e uma janela, a área efetiva cai para 36,5 m², exigindo 7,3 litros (estimativa arredondada para cima: 8 litros).",
+    extra: (
+      <>
+        <h2>Importante sobre o rendimento da tinta</h2>
+        <p>
+          O rendimento real varia conforme a marca, o tipo de tinta (látex PVA, acrílica, esmalte ou superlavável),
+          a absorção e a textura da superfície, a diluição e a técnica de aplicação. Use o resultado como referência
+          e confira sempre o rendimento informado pelo fabricante na embalagem antes de comprar.
+        </p>
+        <h2>Outras calculadoras para sua obra</h2>
+        <p>
+          Precisa somar medidas de vários cômodos? Use a{" "}
+          <Link to="/ferramentas/$slug" params={{ slug: "calculadora-de-area" }}>Calculadora de Área em m²</Link>.
+          Também está trocando o revestimento? Confira a{" "}
+          <Link to="/ferramentas/$slug" params={{ slug: "quantidade-de-pisos" }}>Calculadora de Piso</Link>.
+        </p>
+      </>
+    ),
+    faq: [
+      { q: "O que significa rendimento em m² por litro por demão?", a: "Indica quantos metros quadrados 1 litro de tinta cobre em uma única demão. Se a embalagem informar rendimento acabado (para duas ou três demãos), divida ou confira o rendimento por demão no rótulo antes de preencher o campo." },
+      { q: "Quantas demãos de tinta devo aplicar?", a: "Na maioria das pinturas internas são usadas 2 demãos. Uma demão pode bastar em repintura da mesma cor bem conservada, enquanto 3 demãos costumam ser necessárias sobre cores escuras, manchas ou paredes novas." },
+      { q: "Como preparar a parede antes de pintar?", a: "Limpe poeira, gordura e partes soltas, corrija imperfeições com massa, lixe até ficar uniforme e remova o pó. Em reboco novo, gesso ou superfícies muito absorventes, aplique selador ou fundo preparador para melhorar a aderência e o rendimento da tinta." },
+      { q: "Preciso descontar portas e janelas?", a: "É opcional. Descontar ajuda a deixar a estimativa mais fiel em ambientes com muitas aberturas. Uma porta padrão de 2,1 m × 0,8 m tem cerca de 1,68 m², e uma janela de 1,2 m × 1 m tem 1,2 m²." },
+      { q: "Por que a calculadora mostra uma estimativa arredondada para cima?", a: "Como a tinta costuma ser vendida em volumes fechados (como 0,9 L, 3,6 L e 18 L), arredondar para cima ajuda a evitar que falte produto no acabamento final." },
+      { q: "Os valores digitados ficam salvos?", a: "Não. Todo o cálculo acontece no seu navegador e nenhum dado é enviado ou armazenado." },
+    ],
   },
 };

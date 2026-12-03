@@ -118,3 +118,18 @@ export function tilesNeeded(roomL: number, roomW: number, tileLcm: number, tileW
   const raw = Math.round((totalArea / tileArea) * 1e9) / 1e9;
   return { roomArea, tileArea, totalArea, pieces: Math.ceil(raw) };
 }
+
+/** Quantidade de tinta: litros = ((comp × alt × paredes − descontos) × demãos) ÷ rendimento. */
+export function paintNeeded(
+  wallLength: number,
+  wallHeight: number,
+  wallCount: number,
+  openingsArea: number,
+  coats: number,
+  coverage: number,
+) {
+  const wallArea = wallLength * wallHeight * wallCount;
+  const paintArea = wallArea - openingsArea;
+  const liters = Math.round(((paintArea * coats) / coverage) * 1e9) / 1e9;
+  return { wallArea, openingsArea, paintArea, liters, roundedLiters: Math.ceil(liters) };
+}
