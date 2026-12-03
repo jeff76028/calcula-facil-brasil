@@ -4,6 +4,7 @@ import { PercentageCalculator, RuleOfThreeCalculator, DiscountCalculator, Averag
 import { AreaCalculator } from "./AreaCalculator";
 import { TileCalculator } from "./TileCalculator";
 import { PaintCalculator } from "./PaintCalculator";
+import { rescisaoContent } from "./rescisaoContent";
 
 export interface ToolContent {
   Component: ComponentType;
@@ -205,4 +206,5 @@ export const calculators: Record<string, ToolContent> = {
       { q: "Os valores digitados ficam salvos?", a: "Não. Todo o cálculo acontece no seu navegador e nenhum dado é enviado ou armazenado." },
     ],
   },
+  "rescisao-trabalhista": rescisaoContent,
 };
