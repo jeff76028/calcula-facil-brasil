@@ -5,6 +5,7 @@ import { AreaCalculator } from "./AreaCalculator";
 import { TileCalculator } from "./TileCalculator";
 import { PaintCalculator } from "./PaintCalculator";
 import { rescisaoContent } from "./rescisaoContent";
+import { feriasContent } from "./feriasContent";
 
 export interface ToolContent {
   Component: ComponentType;
@@ -207,4 +208,5 @@ export const calculators: Record<string, ToolContent> = {
     ],
   },
   "rescisao-trabalhista": rescisaoContent,
+  "calculadora-de-ferias": feriasContent,
 };
