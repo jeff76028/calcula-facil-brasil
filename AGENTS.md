@@ -12,3 +12,4 @@
 ## Architecture Notes
 
 - Keep Brazilian tax tables and legal caps in dedicated data modules (such as `src/lib/taxTables2026.ts`) separate from payroll calculation logic (`src/lib/salarioLiquido.ts`) so annual statutory updates do not require rewriting calculation code.
+- Keep simple-interest calculations, input validation, and time conversion in a browser-safe pure module separate from the form and registry content so commercial-period conversions can be tested without UI dependencies.
