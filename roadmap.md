@@ -1,5 +1,4 @@
-# Calculadora de Juros Simples
+# Financiamento no celular
 
-- [x] Implementar cálculo local, conversões e validações.
-- [x] Integrar formulário, resultados e conteúdo ao catálogo existente.
-- [x] Testar exemplos, conversões, navegação e visual em celular e computador.
+- [x] Mostrar parcelas e comparação em cartões no celular, preservando tabelas no computador.
+- [x] Verificar cálculo e ausência de rolagem lateral no celular e tabela no computador.

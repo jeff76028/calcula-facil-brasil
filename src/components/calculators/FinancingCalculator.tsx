@@ -15,7 +15,26 @@ const pct = (decimal: number) => `${formatNumber(decimal * 100, 4)}%`;
 
 function ScheduleTable({ schedule }: { schedule: FinancingSchedule }) {
   return (
-    <div className="max-h-[28rem] overflow-auto rounded-xl border border-border bg-card">
+    <>
+    <ol aria-label={`Evolução das parcelas – ${NAMES[schedule.system]}`} className="grid min-w-0 gap-3 md:hidden">
+      {schedule.rows.map((r) => (
+        <li key={r.number} className="min-w-0 rounded-lg border border-border bg-card p-4">
+          <div className="grid min-w-0 gap-1 border-b border-border pb-3">
+            <h4 className="text-sm font-semibold">Parcela {r.number} de {schedule.rows.length}</h4>
+            <p className="break-words text-xl font-bold tabular-nums text-primary"><span className="sr-only">Prestação: </span>{formatBRL(r.payment)}</p>
+          </div>
+          <dl className="mt-3 grid min-w-0 gap-2 text-sm">
+            {([["Amortização", r.amortization], ["Juros", r.interest], ["Saldo devedor", r.balance]] as const).map(([label, value]) => (
+              <div key={label} className="grid min-w-0 grid-cols-2 gap-2">
+                <dt className="min-w-0 text-muted-foreground">{label}</dt>
+                <dd className="min-w-0 break-words text-right font-medium tabular-nums">{formatBRL(value)}</dd>
+              </div>
+            ))}
+          </dl>
+        </li>
+      ))}
+    </ol>
+    <div className="hidden max-h-[28rem] min-w-0 max-w-full overflow-auto rounded-xl border border-border bg-card md:block">
       <table className="w-full min-w-[34rem] text-sm">
         <caption className="sr-only">Evolução das parcelas – {NAMES[schedule.system]}</caption>
         <thead className="sticky top-0 bg-muted text-left">
@@ -34,6 +53,7 @@ function ScheduleTable({ schedule }: { schedule: FinancingSchedule }) {
         </tbody>
       </table>
     </div>
+    </>
   );
 }
 
@@ -66,7 +86,7 @@ export function FinancingCalculator() {
 
   const chosen = result ? result[system] : null;
   return (
-    <form onSubmit={submit} noValidate className="space-y-5">
+    <form onSubmit={submit} noValidate className="min-w-0 max-w-full space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
         <NumField id="fin-bem" label="Valor do bem ou imóvel (R$)" value={fields.asset} onChange={change("asset")} placeholder="Ex.: 100000" />
         <NumField id="fin-entrada" label="Valor da entrada (R$)" value={fields.down} onChange={change("down")} placeholder="Ex.: 0" hint="Deixe 0 se não houver entrada." />
@@ -116,14 +136,28 @@ export function FinancingCalculator() {
               </ol>
             </div>
           } />
-          <section className="space-y-3">
+          <section className="min-w-0 max-w-full space-y-3">
             <h3 className="font-display text-lg font-bold">Tabela de evolução – {NAMES[system]}</h3>
-            <p className="text-sm text-muted-foreground">Role a tabela para ver todas as parcelas.</p>
             <ScheduleTable schedule={chosen} />
           </section>
-          <section className="space-y-3">
+          <section className="min-w-0 max-w-full space-y-3">
             <h3 className="font-display text-lg font-bold">Comparação entre Price e SAC</h3>
-            <div className="overflow-x-auto rounded-xl border border-border bg-card">
+            <div className="grid min-w-0 gap-3 md:hidden">
+              {([["Primeira parcela", "firstPayment"], ["Última parcela", "lastPayment"], ["Total de juros", "totalInterest"], ["Total pago", "totalPaid"]] as const).map(([label, key]) => (
+                <div key={key} className="min-w-0 rounded-lg border border-border bg-card p-4">
+                  <h4 className="mb-2 text-sm font-semibold">{label}</h4>
+                  <dl className="grid min-w-0 gap-2 text-sm">
+                    {(["price", "sac"] as const).map((mode) => (
+                      <div key={mode} className="grid min-w-0 grid-cols-2 gap-2">
+                        <dt className="text-muted-foreground">{NAMES[mode]}</dt>
+                        <dd className={cn("min-w-0 break-words text-right tabular-nums", system === mode && "font-semibold")}>{formatBRL(result[mode][key])}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              ))}
+            </div>
+            <div className="hidden min-w-0 max-w-full overflow-x-auto rounded-xl border border-border bg-card md:block">
               <table className="w-full min-w-[22rem] text-sm">
                 <thead className="bg-muted text-left"><tr><th scope="col" className="px-3 py-2">Item</th><th scope="col" className="px-3 py-2">Price</th><th scope="col" className="px-3 py-2">SAC</th></tr></thead>
                 <tbody>
