@@ -22,22 +22,25 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <>
-      <section className="grid-paper relative overflow-hidden border-b border-border">
-        <div className="container-site py-14 sm:py-20">
-          <p className="inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent-foreground">
+      <section className="bg-hero relative overflow-hidden text-primary-foreground">
+        <div className="hero-grid absolute inset-0" aria-hidden />
+        <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-teal/25 blur-3xl" aria-hidden />
+        <div className="container-site relative py-14 sm:py-20 lg:py-24">
+          <p className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/15 bg-primary-foreground/10 px-3 py-1 text-xs font-semibold">
+            <span className="h-2 w-2 rounded-full bg-accent" aria-hidden />
             {tools.length} ferramentas gratuitas · sem cadastro
           </p>
-          <h1 className="mt-5 max-w-3xl text-4xl font-extrabold leading-[1.05] text-foreground sm:text-6xl">
-            Contas do dia a dia, <span className="text-primary">resolvidas em segundos.</span>
+          <h1 className="mt-5 max-w-3xl text-4xl font-extrabold leading-[1.05] sm:text-6xl">
+            Calculadoras online grátis para <span className="text-accent">resolver suas contas.</span>
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-            Calculadoras e ferramentas online para matemática, finanças, casa, rotina e textos.
+          <p className="mt-5 max-w-xl text-lg font-medium text-primary-foreground/85 sm:text-xl">
+            Simplifique suas contas. Resolva seu dia.
           </p>
-          <SearchBox size="lg" className="mt-8 max-w-xl" />
-          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
-            <li className="flex items-center gap-2"><Zap className="h-4 w-4 text-primary" aria-hidden /> Resultado instantâneo</li>
-            <li className="flex items-center gap-2"><UserX className="h-4 w-4 text-primary" aria-hidden /> Sem cadastro</li>
-            <li className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-primary" aria-hidden /> Dados não armazenados</li>
+          <SearchBox size="lg" className="mt-8 max-w-2xl" />
+          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-primary-foreground/80">
+            <li className="flex items-center gap-2"><Zap className="h-4 w-4 text-teal" aria-hidden /> Resultado instantâneo</li>
+            <li className="flex items-center gap-2"><UserX className="h-4 w-4 text-teal" aria-hidden /> Sem cadastro</li>
+            <li className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-teal" aria-hidden /> Dados não armazenados</li>
           </ul>
         </div>
       </section>
@@ -46,7 +49,7 @@ function Index() {
         <section className="pt-12">
           <SectionTitle
             title="Calculadoras populares"
-            action={<Link to="/ferramentas" className="text-sm font-semibold text-primary hover:underline">Ver todas</Link>}
+            action={<Link to="/ferramentas" className="text-sm font-semibold text-teal-strong hover:underline">Ver todas</Link>}
           />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {popularTools().slice(0, 8).map((t) => <ToolCard key={t.slug} tool={t} />)}
@@ -63,16 +66,16 @@ function Index() {
         </section>
 
         <section className="pt-12">
-          <SectionTitle title="Ferramentas recentes" />
+          <SectionTitle title="Ferramentas recentes" action={<Link to="/ferramentas" className="text-sm font-semibold text-teal-strong hover:underline">Ver todas</Link>} />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {recentTools(6).map((t) => <ToolCard key={t.slug} tool={t} />)}
           </div>
         </section>
 
-        <section className="pt-12">
+        <section className="mt-14 rounded-3xl border border-border bg-muted/50 p-5 sm:p-8">
           <SectionTitle
-            title="Artigos"
-            action={<Link to="/blog" className="text-sm font-semibold text-primary hover:underline">Ver blog</Link>}
+            title="Artigos e guias"
+            action={<Link to="/blog" className="text-sm font-semibold text-teal-strong hover:underline">Ver blog</Link>}
           />
           <div className="grid gap-4 md:grid-cols-3">
             {articles.slice(0, 3).map((a) => <ArticleCard key={a.slug} article={a} />)}

@@ -15,15 +15,15 @@ const navLinks = [
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-border bg-card/90 backdrop-blur">
       <div className="container-site flex h-16 items-center gap-4">
-        <Logo />
+        <Logo showSlogan />
         <nav className="ml-6 hidden items-center gap-1 md:flex" aria-label="Principal">
           {navLinks.map((l) => (
             <Link
               key={l.to}
               to={l.to}
-              className="rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition hover:bg-muted hover:text-foreground"
+              className="rounded-lg px-3 py-2 text-sm font-semibold text-muted-foreground transition hover:bg-muted hover:text-primary focus-visible:outline-2 focus-visible:outline-ring"
               activeProps={{ className: "bg-primary-soft text-primary" }}
             >
               {l.label}
@@ -35,7 +35,7 @@ export function SiteHeader() {
         </div>
         <button
           type="button"
-          className="ml-auto grid h-10 w-10 place-items-center rounded-full text-foreground hover:bg-muted md:hidden"
+          className="ml-auto grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-border bg-card text-primary transition hover:bg-muted active:scale-95 focus-visible:outline-2 focus-visible:outline-ring md:hidden"
           aria-label={open ? "Fechar menu" : "Abrir menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -44,12 +44,12 @@ export function SiteHeader() {
         </button>
       </div>
       {open && (
-        <div className="border-t border-border bg-background md:hidden">
+        <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-card shadow-lift md:hidden">
           <div className="container-site space-y-4 py-4">
             <SearchBox />
             <nav className="grid gap-1" aria-label="Menu móvel">
               {navLinks.map((l) => (
-                <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2 font-medium text-foreground hover:bg-muted">
+                <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="flex min-h-11 items-center rounded-lg px-3 font-semibold text-foreground hover:bg-muted active:bg-primary-soft">
                   {l.label}
                 </Link>
               ))}
@@ -61,7 +61,7 @@ export function SiteHeader() {
                   to="/categorias/$slug"
                   params={{ slug: c.slug }}
                   onClick={() => setOpen(false)}
-                  className="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
+                  className="inline-flex min-h-9 items-center rounded-full border border-border bg-background px-3 text-sm font-medium text-muted-foreground hover:border-teal hover:text-primary"
                 >
                   {c.name}
                 </Link>

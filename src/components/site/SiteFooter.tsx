@@ -10,6 +10,7 @@ export function SiteFooter() {
           <p className="font-display text-xl font-extrabold">
             Conta<span className="text-accent">Gênio</span>
           </p>
+          <p className="mt-2 text-sm font-semibold text-accent">Simplifique suas contas. Resolva seu dia.</p>
           <p className="mt-3 text-sm opacity-75">
             Calculadoras e ferramentas gratuitas, sem cadastro. Os cálculos acontecem no seu navegador.
           </p>

@@ -44,10 +44,18 @@ export function SearchBox({ size = "md", className }: { size?: "md" | "lg"; clas
           onBlur={() => setTimeout(() => setOpen(false), 150)}
           placeholder="Buscar calculadora… ex: porcentagem"
           className={cn(
-            "w-full rounded-full border border-input bg-card text-foreground shadow-card outline-none transition placeholder:text-muted-foreground focus:border-primary focus:ring-4 focus:ring-primary/15",
-            size === "lg" ? "h-14 pl-12 pr-5 text-base" : "h-10 pl-10 pr-4 text-sm",
+            "w-full rounded-xl border border-input bg-card text-foreground outline-hidden transition placeholder:text-muted-foreground focus:border-teal focus:ring-4 focus:ring-teal/20",
+            size === "lg" ? "h-14 pl-12 pr-32 text-base shadow-lift sm:h-16 sm:pr-36" : "h-10 pl-10 pr-4 text-sm",
           )}
         />
+        {size === "lg" && (
+          <button
+            type="submit"
+            className="absolute right-2 top-1/2 inline-flex h-10 -translate-y-1/2 items-center gap-2 rounded-lg bg-teal-strong px-4 text-sm font-bold text-primary-foreground transition hover:bg-primary active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:h-12 sm:px-6"
+          >
+            <Search className="h-4 w-4" aria-hidden /> Buscar
+          </button>
+        )}
       </form>
       {open && q.trim() && (
         <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-border bg-popover shadow-lift">

@@ -47,7 +47,7 @@ export function PageHeader({ crumbs, title, intro, children }: { crumbs?: Crumb[
 export function SectionTitle({ title, action, className }: { title: string; action?: ReactNode; className?: string }) {
   return (
     <div className={cn("mb-5 flex items-end justify-between gap-4", className)}>
-      <h2 className="text-2xl font-extrabold text-foreground">{title}</h2>
+      <h2 className="flex items-center gap-3 text-2xl font-extrabold text-primary"><span className="h-6 w-1.5 rounded-full bg-teal" aria-hidden />{title}</h2>
       {action}
     </div>
   );
