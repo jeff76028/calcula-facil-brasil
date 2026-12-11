@@ -2,3 +2,10 @@
 
 - [x] Mostrar parcelas e comparação em cartões no celular, preservando tabelas no computador.
 - [x] Verificar cálculo e ausência de rolagem lateral no celular e tabela no computador.
+
+# Conclusão do redesign
+
+- [x] Atualizar o ícone da aba com o novo símbolo e a cor do navegador.
+- [x] Conferir visual, busca e navegação no celular e computador, sem rolagem lateral.
+- [x] Verificar erros e executar os testes existentes (93 testes; 44 páginas conferidas).
+- [x] Salvar as alterações no histórico do projeto.
