@@ -13,3 +13,4 @@
 
 - Keep Brazilian tax tables and legal caps in dedicated data modules (such as `src/lib/taxTables2026.ts`) separate from payroll calculation logic (`src/lib/salarioLiquido.ts`) so annual statutory updates do not require rewriting calculation code.
 - Keep simple-interest calculations, input validation, and time conversion in a browser-safe pure module separate from the form and registry content so commercial-period conversions can be tested without UI dependencies.
+- Keep savings-goal formulas and monthly schedules in a browser-safe pure module, separate from the live form and presentation, so deposit timing and zero-rate cases are independently testable; round money only for display to preserve the target calculation.

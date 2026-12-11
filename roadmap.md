@@ -9,3 +9,9 @@
 - [x] Conferir visual, busca e navegação no celular e computador, sem rolagem lateral.
 - [x] Verificar erros e executar os testes existentes (93 testes; 44 páginas conferidas).
 - [x] Salvar as alterações no histórico do projeto.
+
+# Meta de economia
+
+- [ ] Completar a ferramenta na página existente com atualização automática e cálculo de aportes no início/fim do mês.
+- [ ] Adicionar resumo, gráfico, evolução mensal acessível no celular e conteúdo educativo/SEO.
+- [ ] Testar matemática, validações e uso completo no celular/computador; salvar alterações.
