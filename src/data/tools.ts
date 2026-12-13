@@ -51,6 +51,22 @@ export const tools: Tool[] = [
 export const getTool = (slug: string) => tools.find((t) => t.slug === slug);
 export const toolsByCategory = (slug: string) => tools.filter((t) => t.category === slug);
 export const popularTools = () => tools.filter((t) => t.popular);
+// Editorial homepage priorities, independent of access counts and registry order.
+const homepagePopularOrder = [
+  "calculadora-de-salario-liquido",
+  "rescisao-trabalhista",
+  "calculadora-de-ferias",
+  "calculadora-de-decimo-terceiro",
+  "calculadora-de-fgts",
+  "calculadora-de-porcentagem",
+  "regra-de-tres",
+  "calculadora-de-juros-compostos",
+];
+
+export const homepagePopularTools = () => homepagePopularOrder.flatMap((slug) => {
+  const tool = getTool(slug);
+  return tool?.status === "disponivel" ? [tool] : [];
+});
 export const recentTools = (n = 6) => [...tools].sort((a, b) => b.addedOrder - a.addedOrder).slice(0, n);
 
 const normalize = (s: string) =>

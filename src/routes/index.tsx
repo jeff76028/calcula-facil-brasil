@@ -4,7 +4,7 @@ import { SearchBox } from "@/components/site/SearchBox";
 import { ToolCard, CategoryCard, ArticleCard } from "@/components/site/Cards";
 import { SectionTitle, AdSlot } from "@/components/site/Layout";
 import { categories } from "@/data/categories";
-import { popularTools, recentTools, tools } from "@/data/tools";
+import { homepagePopularTools, recentTools, tools } from "@/data/tools";
 import { articles } from "@/data/articles";
 import { pageHead } from "@/lib/seo";
 
@@ -52,7 +52,7 @@ function Index() {
             action={<Link to="/ferramentas" className="text-sm font-semibold text-teal-strong hover:underline">Ver todas</Link>}
           />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {popularTools().slice(0, 8).map((t) => <ToolCard key={t.slug} tool={t} />)}
+            {homepagePopularTools().map((t) => <ToolCard key={t.slug} tool={t} />)}
           </div>
         </section>
 
