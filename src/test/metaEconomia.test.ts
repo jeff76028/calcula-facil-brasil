@@ -1,9 +1,32 @@
 import { describe, expect, it } from "vitest";
-import { savingsGoal, type SavingsGoalInput } from "@/lib/metaEconomia";
+import { normalizeSavingsUnits, savingsGoal, type SavingsGoalInput } from "@/lib/metaEconomia";
 
 const base: SavingsGoalInput = { goal: 12000, initial: 0, months: 12, ratePct: 0, timing: "final" };
 
 describe("meta de economia", () => {
+  it("converte dois anos em 24 meses e mantém aportes mensais com taxa zero", () => {
+    const units = normalizeSavingsUnits(2, "anos", 0, "anual");
+    expect(units).toEqual({ months: 24, ratePct: 0 });
+    expect(savingsGoal({ ...base, ...units }).monthlyDeposit).toBe(500);
+  });
+  it("converte taxa anual efetiva equivalente a 1% mensal sem dividir por 12", () => {
+    const annual = ((1.01 ** 12) - 1) * 100;
+    const units = normalizeSavingsUnits(1, "anos", annual, "anual");
+    expect(units.months).toBe(12);
+    expect(units.ratePct).toBeCloseTo(1, 12);
+    for (const timing of ["inicio", "final"] as const) {
+      expect(savingsGoal({ ...base, initial: 2400, timing, ...units }).monthlyDeposit)
+        .toBeCloseTo(savingsGoal({ ...base, initial: 2400, timing, ratePct: 1 }).monthlyDeposit, 10);
+    }
+  });
+  it("aceita unidades independentes para taxa e prazo", () => {
+    expect(normalizeSavingsUnits(2, "anos", 1, "mensal")).toEqual({ months: 24, ratePct: 1 });
+    expect(normalizeSavingsUnits(6, "meses", 12, "anual").ratePct).toBeCloseTo(((1.12 ** (1 / 12)) - 1) * 100, 12);
+  });
+  it("rejeita anos inválidos e taxa anual negativa", () => {
+    for (const term of [0, -1, 1.5, NaN, Infinity]) expect(() => normalizeSavingsUnits(term, "anos", 0, "anual")).toThrow(RangeError);
+    expect(() => normalizeSavingsUnits(1, "anos", -1, "anual")).toThrow(RangeError);
+  });
   it("divide o saldo restante pelo prazo com taxa zero", () => {
     expect(savingsGoal(base)).toMatchObject({ remaining: 12000, monthlyDeposit: 1000, contributions: 12000, earnings: 0, balance: 12000 });
   });

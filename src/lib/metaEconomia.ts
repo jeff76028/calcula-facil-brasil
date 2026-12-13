@@ -1,4 +1,16 @@
 export type DepositTiming = "inicio" | "final";
+export type SavingsTermUnit = "meses" | "anos";
+export type SavingsRateUnit = "mensal" | "anual";
+
+/** Normalize independent units for monthly deposits using an effective annual rate. */
+export function normalizeSavingsUnits(term: number, termUnit: SavingsTermUnit, ratePct: number, rateUnit: SavingsRateUnit) {
+  if (!Number.isSafeInteger(term) || term <= 0) throw new RangeError(`O prazo deve ser um número inteiro de ${termUnit} maior que zero.`);
+  if (!Number.isFinite(ratePct) || ratePct < 0) throw new RangeError("A rentabilidade deve ser igual ou maior que zero.");
+  return {
+    months: term * (termUnit === "anos" ? 12 : 1),
+    ratePct: rateUnit === "anual" ? Math.expm1(Math.log1p(ratePct / 100) / 12) * 100 : ratePct,
+  };
+}
 
 export interface SavingsGoalInput {
   goal: number;

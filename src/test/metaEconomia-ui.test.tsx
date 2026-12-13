@@ -6,6 +6,19 @@ afterEach(cleanup);
 const fill = (label: string, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
 
 describe("meta de economia com atualização automática", () => {
+  it("recalcula com prazo anual e taxa anual e restaura unidades ao limpar", () => {
+    render(<MetaEconomiaCalculator />);
+    fill("Valor total desejado (R$)", "12000");
+    fireEvent.click(screen.getByRole("radio", { name: "Anos" }));
+    fill("Prazo (anos)", "2");
+    fireEvent.click(screen.getByRole("radio", { name: "Anual" }));
+    expect(screen.getByText("Quanto guardar por mês").nextElementSibling?.textContent).toMatch(/500,00/);
+    fill("Rentabilidade anual estimada (%)", "12");
+    expect(screen.getByText("Quanto guardar por mês").nextElementSibling?.textContent).not.toMatch(/500,00/);
+    fireEvent.click(screen.getByRole("button", { name: "Limpar" }));
+    expect(screen.getByRole("radio", { name: "Meses" })).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByRole("radio", { name: "Mensal" })).toHaveAttribute("aria-checked", "true");
+  });
   it("atualiza o aporte sem clicar em Calcular e não mantém resultado antigo", () => {
     render(<MetaEconomiaCalculator />);
     fill("Valor total desejado (R$)", "12000");

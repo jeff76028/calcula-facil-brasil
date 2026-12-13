@@ -12,6 +12,7 @@
 
 # Meta de economia
 
-- [ ] Completar a ferramenta na página existente com atualização automática e cálculo de aportes no início/fim do mês.
-- [ ] Adicionar resumo, gráfico, evolução mensal acessível no celular e conteúdo educativo/SEO.
-- [ ] Testar matemática, validações e uso completo no celular/computador; salvar alterações.
+- [x] Completar a ferramenta na página existente com atualização automática e cálculo de aportes no início/fim do mês.
+- [x] Adicionar resumo, gráfico, evolução mensal acessível no celular e conteúdo educativo/SEO.
+- [x] Adicionar escolhas independentes de prazo em meses/anos e rentabilidade mensal/anual, mantendo aportes mensais.
+- [x] Testar matemática, validações e uso completo no celular/computador; salvar alterações (126 testes aprovados, opções anuais e Limpar conferidos no navegador).

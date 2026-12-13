@@ -10,19 +10,20 @@ export const metaEconomiaContent: ToolContent = {
   howTo: [
     "Dê um nome à meta, se quiser, e informe o valor total desejado em reais.",
     "Informe quanto já possui guardado. Use zero se estiver começando agora.",
-    "Escolha o prazo em meses inteiros e informe a rentabilidade mensal estimada. Deixe zero ou em branco para calcular sem rendimento.",
+    "Escolha o prazo em meses ou anos inteiros e a rentabilidade mensal ou anual, independentemente. Anos são convertidos em 12 meses e a taxa anual efetiva é convertida para a equivalente mensal. Deixe zero ou em branco para calcular sem rendimento.",
     "Escolha depósitos no início ou no final de cada mês. O padrão é final do mês; os resultados são atualizados conforme você altera os valores.",
     "Confira o aporte mensal, os rendimentos, o gráfico e a evolução de cada mês. Use Limpar para iniciar outro planejamento.",
   ],
   formula: [
     "Valor que ainda falta = meta − saldo inicial.",
+    "Prazo em anos: n = anos × 12. Taxa anual efetiva: i mensal = (1 + taxa anual ÷ 100)^(1/12) − 1. Aportes continuam mensais.",
     "Sem rendimento: aporte mensal = (meta − saldo inicial) ÷ número de meses.",
     "Com rendimento e depósitos no final: aporte = (meta − saldo inicial × (1 + i)ⁿ) ÷ ([(1 + i)ⁿ − 1] ÷ i).",
     "Com depósitos no início: divida o aporte calculado para o final por (1 + i). Cada depósito rende por um mês a mais.",
     "i é a rentabilidade mensal dividida por 100; n é o prazo em meses. Se o saldo inicial projetado já alcançar a meta, o aporte necessário é zero.",
     "No final do mês: rendimento = saldo inicial do mês × i; saldo final = saldo inicial + rendimento + aporte. No início: rendimento = (saldo inicial + aporte) × i.",
   ],
-  example: "Para juntar R$ 12.000,00 em 12 meses, começando com R$ 2.400,00 e sem rendimento: faltam R$ 9.600,00 e o aporte mensal é 9.600 ÷ 12 = R$ 800,00. Com rentabilidade estimada de 1% ao mês e depósitos no final, o aporte calculado é aproximadamente R$ 732,87, os novos aportes somam R$ 8.794,42 e os rendimentos, R$ 805,58. A projeção final é R$ 12.000,00. Depósitos no início do mês reduzem o aporte para aproximadamente R$ 725,61.",
+  example: "Para juntar R$ 12.000,00 em 12 meses (1 ano), começando com R$ 2.400,00 e sem rendimento: faltam R$ 9.600,00 e o aporte mensal é 9.600 ÷ 12 = R$ 800,00. Com rentabilidade estimada de 1% ao mês e depósitos no final, o aporte calculado é aproximadamente R$ 732,95, os novos aportes somam R$ 8.795,38 e os rendimentos, R$ 804,62. A projeção final é R$ 12.000,00. Depósitos no início do mês reduzem o aporte para aproximadamente R$ 725,69.",
   extra: (
     <>
       <h2>Como calcular quanto guardar por mês</h2>
@@ -37,6 +38,7 @@ export const metaEconomiaContent: ToolContent = {
     </>
   ),
   faq: [
+    { q: "Posso informar prazo e rentabilidade em anos?", a: "Sim. Escolha Meses ou Anos para o prazo e Mensal ou Anual para a rentabilidade. As escolhas são independentes: 2 anos correspondem a 24 meses. A taxa anual efetiva é convertida para a equivalente mensal por juros compostos, sem simplesmente dividir por 12. Os depósitos e a evolução permanecem mensais." },
     { q: "Como funciona uma meta de economia?", a: "Você estabelece um valor e um prazo, desconta o que já guardou e calcula o depósito mensal necessário. O planejamento fica mais concreto e pode ser revisto quando sua renda ou suas despesas mudarem." },
     { q: "Como calcular sem rentabilidade?", a: "Divida o valor que falta pelo prazo em meses. Para juntar R$ 6.000 em 10 meses sem saldo inicial, guarde R$ 600 por mês." },
     { q: "Posso começar com dinheiro já guardado?", a: "Sim. O saldo inicial reduz o valor que falta e, quando existe rentabilidade, também rende durante todo o prazo informado." },
