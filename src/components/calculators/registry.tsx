@@ -12,6 +12,7 @@ import { decimoTerceiroContent } from "./decimoTerceiroContent";
 import { jurosSimplesContent } from "./jurosSimplesContent";
 import { financiamentoContent } from "./financiamentoContent";
 import { metaEconomiaContent } from "./metaEconomiaContent";
+import { divisaoContasContent } from "./divisaoContasContent";
 
 export interface ToolContent {
   Component: ComponentType;
@@ -221,4 +222,5 @@ export const calculators: Record<string, ToolContent> = {
   "calculadora-de-juros-simples": jurosSimplesContent,
   "calculadora-de-financiamento": financiamentoContent,
   "meta-de-economia": metaEconomiaContent,
+  "divisao-de-contas": divisaoContasContent,
 };

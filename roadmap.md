@@ -1,3 +1,9 @@
+# Divisão de contas
+
+- [x] Completar a página existente com divisões igualitária e personalizada, gorjeta, desconto e centavos exatos.
+- [x] Adicionar participantes, cópia, WhatsApp e conteúdo educativo/SEO.
+- [x] Testar cálculos, validações e uso no celular/computador (140 testes aprovados; cópia, WhatsApp e ausência de rolagem lateral conferidos no navegador).
+
 # Financiamento no celular
 
 - [x] Mostrar parcelas e comparação em cartões no celular, preservando tabelas no computador.
